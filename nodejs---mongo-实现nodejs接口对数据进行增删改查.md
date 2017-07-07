@@ -11,12 +11,34 @@ mongo需要在mongo的安装文件夹下的bin文件夹打开cmd或git bash执�
 这个时候会要求填写项目 名称、版本、描述、作者等一些信息。完成之后就会发现 todoListApi文件夹下多了一个名为package.json的文件。用编辑器（我的是sublime）打开之后，可以看到刚才创建的一些信息。<br/>
 ### 安装所需依赖
 在过程中需要安装express框架、nodemon、mongoose，只需要在todoListApi目录下执行`npm install --save-dev nodemon`、 `npm install express --save`和`npm install mongoose`<br/>
+会发现多了node_modules文件夹，里面就是所有用到的依赖包
 --save  指的是dependencies ，正式产品中用到的依赖
---save-dev  指的是devDependencies，生产产品中用到的依赖
+--save-dev  指的是devDependencies，生产中用到的依赖
+### 敲代码
+创建server.js文件，用作服务端入口文件。`touch server.js`
+server.js 文件
+```
+var express = require("express"),
+	app = express(),
+	port = process.env.Port || 3000,
+	mongoose = require('mongoose'),
+	Task = require('./api/models/todoListModel'),
+	bodyParser = require('body-parser');
 
+mongoose.Promise = global.Promise;
+mongoose.connect = require('mongodb');
 
+app.use(bodyParser.urlencoded({extend: true}));
+app.use(bodyParser.json());
+app.use(function(req, res) {
+  res.status(404).send({url: req.originalUrl + ' not found'})
+});
 
-创建server.js文件，用作服务端入口文件。
+var router = require('./api/routes/todoListRoutes');
+router(app);
+
+app.listen(port);
+console.log('todo list RESTful API server started on:'+ port);
 
 
 
