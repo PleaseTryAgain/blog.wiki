@@ -15,7 +15,7 @@ mongo需要在mongo的安装文件夹下的bin文件夹打开cmd或git bash执�
 --save  指的是dependencies ，正式产品中用到的依赖
 --save-dev  指的是devDependencies，生产中用到的依赖
 ### 敲代码
-创建server.js文件，用作服务端入口文件。`touch server.js`
+创建server.js文件，用作服务端入口文件。`touch server.js`<br/>
 server.js 文件
 ```
 var express = require("express"),
