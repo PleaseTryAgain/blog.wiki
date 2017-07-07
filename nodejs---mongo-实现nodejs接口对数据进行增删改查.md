@@ -8,7 +8,15 @@ mongo需要在mongo的安装文件夹下的bin文件夹打开cmd或git bash执�
 
 ### 构建初始项目
 创建项目目录：`mkdir todoListApi`, 进入文件夹 `cd todoListApi`。执行`npm init`创建一个package.json文件。
-这个时候会要求填写项目 名称、版本、描述、作者等一些信息。完成之后就会发现 todoListApi文件夹下多了一个名为package.json的文件。用编辑器（我的是sublime）打开之后，可以看到刚才创建的一些信息。
+这个时候会要求填写项目 名称、版本、描述、作者等一些信息。完成之后就会发现 todoListApi文件夹下多了一个名为package.json的文件。用编辑器（我的是sublime）打开之后，可以看到刚才创建的一些信息。<br/>
+### 安装所需依赖
+在过程中需要安装express框架、nodemon、mongoose，只需要在todoListApi目录下执行`npm install --save-dev nodemon`、 `npm install express --save`和`npm install mongoose`<br/>
+--save  指的是dependencies ，正式产品中用到的依赖
+--save-dev  指的是devDependencies，生产产品中用到的依赖
+
+
+
+创建server.js文件，用作服务端入口文件。
 
 
 
