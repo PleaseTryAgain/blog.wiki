@@ -47,6 +47,7 @@ model: 定义一个mongoose.Schema来定义数据库的字段骨架
 route： 定义不同请求执行不同函数的逻辑路由
 controller： 具体请求执行函数的具体内容
 
+### 最后用postman调用接口，测试接口是否是好的
 
-
+ok，到这里全部完成。源码就在本篇对应的code中
 
