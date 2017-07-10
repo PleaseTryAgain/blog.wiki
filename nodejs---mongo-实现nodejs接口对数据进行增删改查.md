@@ -39,7 +39,8 @@ var router = require('./api/routes/todoListRoutes');
 router(app);
 
 app.listen(port);
-console.log('todo list RESTful API server started on:'+ port);<br/>
+console.log('todo list RESTful API server started on:'+ port);
+```
 
 ### model + controller + route</br>
 model: 定义一个mongoose.Schema来定义数据库的字段骨架
