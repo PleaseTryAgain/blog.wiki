@@ -41,6 +41,11 @@ router(app);
 app.listen(port);
 console.log('todo list RESTful API server started on:'+ port);
 
+### model + controller + route</br>
+model: 定义一个mongoose.Schema来定义数据库的字段骨架
+route： 定义不同请求执行不同函数的逻辑路由
+controller： 具体请求执行函数的具体内容
+
 
 
 
