@@ -18,18 +18,19 @@ mongo需要在mongo的安装文件夹下的bin文件夹打开cmd或git bash执�
 创建server.js文件，用作服务端入口文件。`touch server.js`<br/>
 server.js 文件
 ```
-var express = require("express"),
-	app = express(),
-	port = process.env.Port || 3000,
-	mongoose = require('mongoose'),
-	Task = require('./api/models/todoListModel'),
-	bodyParser = require('body-parser');
+var express = require("express"),//引入express框架
+	app = express(),//实例化一个express
+	port = process.env.Port || 3000, //定义端口
+	mongoose = require('mongoose'), //引入mongoose
+	Task = require('./api/models/todoListModel'),//定义model进行引入
+	bodyParser = require('body-parser');//引入body-parser
 
 mongoose.Promise = global.Promise;
 mongoose.connect = require('mongodb');
 
 app.use(bodyParser.urlencoded({extend: true}));
 app.use(bodyParser.json());
+
 app.use(function(req, res) {
   res.status(404).send({url: req.originalUrl + ' not found'})
 });
