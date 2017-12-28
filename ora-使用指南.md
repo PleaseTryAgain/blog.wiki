@@ -21,3 +21,6 @@ ora是一个npm包，它的api很少也很容易上手，很适合终端交互�
 > ```setTineout(() => {```  
 >   ```spinner.stop();```  
 > ```},3000)```  
+
+
+https://github.com/sindresorhus/ora
